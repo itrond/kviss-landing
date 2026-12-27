@@ -100,16 +100,16 @@ export default function Privacy() {
 
         <Section title="Behandlingsansvarlig">
           <p style={s.p}>
-            Kviss er utviklet og driftet av Trond Aarø. Har du spørsmål om
+            Kviss er utviklet og driftet av Agitera, som er behandlingsansvarlig. Har du spørsmål om
             personvern, ta kontakt på{' '}
-            <a href="mailto:trond@itrond.net" style={s.link}>trond@itrond.net</a>.
+            <a href="mailto:firma@agitera.no" style={s.link}>firma@agitera.no</a>.
           </p>
           <div style={s.contactBox}>
-            <p style={s.contactLabel}>Kontaktperson</p>
-            <p style={s.contactValue}>Trond Aarø</p>
+            <p style={s.contactLabel}>Utgiver</p>
+            <p style={s.contactValue}>Agitera</p>
             <p style={{ ...s.contactLabel, marginTop: '16px' }}>E-post</p>
-            <a href="mailto:trond@itrond.net" style={{ ...s.contactValue, ...s.link }}>
-              trond@itrond.net
+            <a href="mailto:firma@agitera.no" style={{ ...s.contactValue, ...s.link }}>
+              firma@agitera.no
             </a>
           </div>
         </Section>
@@ -191,7 +191,7 @@ export default function Privacy() {
             <p style={s.p}>
               Vil du slette kontoen og alle opplysningene om deg (resultater, svar,
               kallenavn, gjengmedlemskap og varslingsnøkkel), send en e-post til{' '}
-              <a href="mailto:trond@itrond.net?subject=Slett%20Kviss-kontoen%20min" style={s.link}>trond@itrond.net</a>{' '}
+              <a href="mailto:firma@agitera.no?subject=Slett%20Kviss-kontoen%20min" style={s.link}>firma@agitera.no</a>{' '}
               med kallenavnet ditt, eller koden til en gjeng du er med i. Vi sletter
               innen 30 dager og bekrefter på e-post. Avinstallerer du appen, slettes det
               som er lagret på telefonen.
@@ -203,7 +203,7 @@ export default function Privacy() {
           <p style={s.p}>
             Som registrert har du rett til innsyn i, korrigering av og sletting av
             opplysningene vi har om deg. Ta kontakt på{' '}
-            <a href="mailto:trond@itrond.net" style={s.link}>trond@itrond.net</a> for
+            <a href="mailto:firma@agitera.no" style={s.link}>firma@agitera.no</a> for
             å benytte deg av disse rettighetene.
           </p>
           <p style={s.p}>

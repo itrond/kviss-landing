@@ -36,7 +36,7 @@ export default function Footer() {
         <nav style={{ display: 'flex', gap: '28px', flexWrap: 'wrap' }}>
           {[
             { label: 'Temaer', href: '/#temaer' },
-            { label: 'Kontakt', href: 'mailto:trond@itrond.net' },
+            { label: 'Kontakt', href: 'mailto:firma@agitera.no' },
             { label: 'Personvern', href: '/privacy' },
           ].map(({ label, href }) => (
             <a key={label} href={href} style={{
@@ -59,7 +59,7 @@ export default function Footer() {
           fontSize: '12px',
           color: 'var(--text-dim)',
         }}>
-          © {new Date().getFullYear()} Kviss. Laget med ❤️ i Norge.
+          © {new Date().getFullYear()} Agitera. Laget med ❤️ i Norge.
         </div>
       </div>
     </footer>
