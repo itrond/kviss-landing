@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "no.agitera.kviss",
+      "sha256_cert_fingerprints": ["4B:9C:AC:79:8B:CF:89:A5:07:5E:AE:00:AA:26:2E:C5:9B:EA:3E:A1:FF:C2:6A:A9:A3:42:3A:07:CB:D3:A9:4D"]
+    }
+  }
+]
