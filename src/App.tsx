@@ -8,6 +8,7 @@ import Stats from './components/Stats'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
 import Privacy from './pages/Privacy'
+import Challenge from './pages/Challenge'
 
 function useReveal() {
   useEffect(() => {
@@ -40,5 +41,7 @@ function HomePage() {
 export default function App() {
   const path = window.location.pathname
   if (path === '/privacy') return <Privacy />
+  const invite = path.match(/^\/u\/([A-Za-z0-9]{4,12})\/?$/)
+  if (invite) return <Challenge groupCode={invite[1]} />
   return <HomePage />
 }

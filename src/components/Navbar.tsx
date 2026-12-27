@@ -40,7 +40,7 @@ export default function Navbar() {
       </a>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-        <a href="#kategorier" style={{
+        <a href="/#temaer" style={{
           fontFamily: 'var(--font-body)',
           fontSize: '14px',
           color: 'var(--text-mid)',
@@ -51,9 +51,9 @@ export default function Navbar() {
           onMouseEnter={e => (e.currentTarget.style.color = 'var(--text)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-mid)')}
         >
-          Kategorier
+          Temaer
         </a>
-        <a href="#hvordan" style={{
+        <a href="/#hvordan" style={{
           fontFamily: 'var(--font-body)',
           fontSize: '14px',
           color: 'var(--text-mid)',
@@ -64,9 +64,9 @@ export default function Navbar() {
           onMouseEnter={e => (e.currentTarget.style.color = 'var(--text)')}
           onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-mid)')}
         >
-          Hvordan det fungerer
+          Slik spiller du
         </a>
-        <a href="#spill" style={{
+        <a href="/#last-ned" style={{
           fontFamily: 'var(--font-display)',
           fontSize: '13px',
           fontWeight: 700,
@@ -87,7 +87,7 @@ export default function Navbar() {
             e.currentTarget.style.boxShadow = 'none'
           }}
         >
-          Spill nå
+          Last ned
         </a>
       </div>
     </nav>

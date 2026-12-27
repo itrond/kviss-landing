@@ -1,7 +1,7 @@
 const ITEMS = [
-  '🌍 Geografi', '🎬 Film & TV', '🔬 Vitenskap', '⚽ Sport', '🎵 Musikk',
-  '📚 Historie', '🍕 Mat & Drikke', '🎮 Spill', '🐾 Natur', '🏛️ Kunst',
-  '🚀 Teknologi', '🧮 Matte', '🌊 Hav & Natur', '📺 Kultur', '🎭 Teater',
+  '🔤 Flervalg', '✅ Sant eller usant', '☑️ Flere riktige', '🎚️ Gjett tallet', '📅 Tidslinja',
+  '↕️ Rekkefølge', '🔗 Finn parene', '🕵️ Hvem skiller seg ut?', '🔍 Tre ledetråder',
+  '⌨️ Skriv svaret', '🗂️ Sorter i to', '😀 Emoji-gåte', '⚡ Lynrunde',
 ]
 
 export default function Marquee() {

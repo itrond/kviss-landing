@@ -52,7 +52,7 @@ function StatCard({ stat }: { stat: { value: number; suffix: string; label: stri
     >
       <div style={{
         fontFamily: 'var(--font-display)',
-        fontSize: 'clamp(36px, 4vw, 52px)',
+        fontSize: 'clamp(34px, 3.4vw, 46px)',
         fontWeight: 900,
         color: stat.color,
         lineHeight: 1,
@@ -83,10 +83,10 @@ function StatCard({ stat }: { stat: { value: number; suffix: string; label: stri
 }
 
 const STATS = [
-  { value: 2800, suffix: '+', label: 'Spørsmål', sub: 'og nye kommer daglig', color: 'var(--yellow)' },
-  { value: 12000, suffix: '+', label: 'Aktive spillere', sub: 'og voksende', color: 'var(--coral)' },
-  { value: 15, suffix: '', label: 'Kategorier', sub: 'fra sport til vitenskap', color: 'var(--mint)' },
-  { value: 100, suffix: '%', label: 'Gratis', sub: 'alltid og for alle', color: 'var(--yellow)' },
+  { value: 3300, suffix: '+', label: 'Spørsmål', sub: 'på norsk, og flere kommer', color: 'var(--yellow)' },
+  { value: 13, suffix: '', label: 'Oppgavetyper', sub: 'ikke bare flervalg', color: 'var(--coral)' },
+  { value: 8, suffix: '', label: 'Temaer', sub: 'med 28 pakker', color: 'var(--mint)' },
+  { value: 7, suffix: '', label: 'Nye hver dag', sub: 'klare kl. 06', color: 'var(--yellow)' },
 ]
 
 export default function Stats() {
@@ -105,7 +105,7 @@ export default function Stats() {
             color: 'var(--text)',
             marginBottom: '14px',
           }}>
-            Tall som snakker for seg.
+            Mer enn flervalg.
           </h2>
           <p className="reveal reveal-d1" style={{
             fontFamily: 'var(--font-body)',
@@ -115,7 +115,7 @@ export default function Stats() {
             margin: '0 auto',
             lineHeight: 1.65,
           }}>
-            Kviss vokser for hver dag. Se selv hva du er en del av.
+            Gjett tallet med glidebryter, sett ting i rekkefølge, finn parene eller løs emoji-gåter.
           </p>
         </div>
 

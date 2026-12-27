@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import StoreButtons from './StoreButtons'
 
 const QUIZ_CARDS = [
   {
     q: 'Hva heter Norges høyeste fjell?',
-    opts: ['Galdhøpiggen', 'Glittertind', 'Snetinden', 'Jotunheimen'],
+    opts: ['Galdhøpiggen', 'Glittertind', 'Snøhetta', 'Store Skagastølstind'],
     correct: 0,
-    category: 'Geografi',
+    category: 'Flervalg',
     rot: '-6deg',
     anim: 'float-a',
     delay: '0s',
@@ -13,10 +14,10 @@ const QUIZ_CARDS = [
     right: '-20px',
   },
   {
-    q: 'Hvilken by arrangerte OL i 1952?',
-    opts: ['Bergen', 'Tromsø', 'Oslo', 'Stavanger'],
+    q: 'Hvilken by skiller seg ut?',
+    opts: ['Oslo', 'Stockholm', 'Bergen', 'København'],
     correct: 2,
-    category: 'Sport & Historie',
+    category: 'Hvem skiller seg ut?',
     rot: '5deg',
     anim: 'float-b',
     delay: '1.2s',
@@ -24,10 +25,10 @@ const QUIZ_CARDS = [
     right: '-30px',
   },
   {
-    q: 'Hva kalles Norges nasjonaldag?',
-    opts: ['Frihetsdag', '17. mai', 'Grunnlovsdag', 'Frigjøringsdag'],
-    correct: 2,
-    category: 'Kultur',
+    q: 'Hvilken film er dette? 🦁👑🌅',
+    opts: ['Løvenes konge', 'Junglebok', 'Madagaskar', 'Tarzan'],
+    correct: 0,
+    category: 'Emoji-gåte',
     rot: '-3deg',
     anim: 'float-c',
     delay: '0.6s',
@@ -200,7 +201,7 @@ export default function Hero() {
             animation: 'glow-pulse 2s ease-in-out infinite',
           }} />
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'var(--mint)' }}>
-            Spilles nå — 1 248 aktive spillere
+            Ny kviss hver morgen kl. 06
           </span>
         </div>
 
@@ -230,8 +231,8 @@ export default function Hero() {
           animation: 'slide-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.25s both',
           opacity: 0,
         }}>
-          Quiz med venner.<br />
-          <span style={{ color: 'var(--text-mid)' }}>Alltid morsomt.</span>
+          Sju spørsmål.<br />
+          <span style={{ color: 'var(--text-mid)' }}>Hver dag. Like for alle.</span>
         </h2>
 
         <p style={{
@@ -244,107 +245,30 @@ export default function Hero() {
           animation: 'slide-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.35s both',
           opacity: 0,
         }}>
-          Hundrevis av norske triviaspørsmål i mange kategorier. Spill alene, mot venner eller i grupper — på mobil eller PC.
+          Dagens kviss er sju spørsmål av sju ulike typer, fra lett til vanskelig. Se plassen din på topplista, hold streaken og utfordre gjengen — eller spill temaene og Kviss-pub når du vil.
         </p>
 
         <div style={{
-          display: 'flex',
-          gap: '14px',
-          flexWrap: 'wrap',
           animation: 'slide-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.45s both',
           opacity: 0,
         }}>
-          <a href="#" style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '14px',
-            fontWeight: 700,
-            color: 'var(--bg)',
-            background: 'var(--yellow)',
-            padding: '14px 32px',
-            borderRadius: '10px',
-            textDecoration: 'none',
-            letterSpacing: '0.3px',
-            transition: 'transform 0.15s, box-shadow 0.15s',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = 'translateY(-2px)'
-              e.currentTarget.style.boxShadow = '0 12px 32px rgba(245,224,49,0.35)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = 'translateY(0)'
-              e.currentTarget.style.boxShadow = 'none'
-            }}
-          >
-            🎮 Spill nå — gratis
-          </a>
-          <a href="#kategorier" style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '14px',
-            fontWeight: 700,
-            color: 'var(--text)',
-            background: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            padding: '14px 28px',
-            borderRadius: '10px',
-            textDecoration: 'none',
-            transition: 'background 0.2s, border-color 0.2s',
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.08)'
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.05)'
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'
-            }}
-          >
-            Se kategorier ↓
-          </a>
+          <StoreButtons />
         </div>
 
-        {/* Social proof avatars */}
         <div style={{
           display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          marginTop: '48px',
+          gap: '10px',
+          flexWrap: 'wrap',
+          marginTop: '36px',
           animation: 'slide-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.55s both',
           opacity: 0,
         }}>
-          <div style={{ display: 'flex', marginRight: '4px' }}>
-            {['🧑‍💻', '👩‍🦰', '👨‍🦱', '👩', '🧔'].map((emoji, i) => (
-              <div key={i} style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                background: ['#1A2540', '#1E2A40', '#1B2538', '#1C2845', '#1A2640'][i],
-                border: '2px solid var(--bg)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '16px',
-                marginLeft: i > 0 ? '-8px' : '0',
-              }}>
-                {emoji}
-              </div>
-            ))}
-          </div>
-          <div>
-            <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)' }}>
-              Bli med 12 000+ spillere
-            </div>
-            <div style={{ display: 'flex', gap: '2px', marginTop: '2px' }}>
-              {[1,2,3,4,5].map(i => (
-                <span key={i} style={{ color: 'var(--yellow)', fontSize: '11px' }}>★</span>
-              ))}
-              <span style={{ fontSize: '11px', color: 'var(--text-dim)', marginLeft: '4px' }}>
-                — anbefalt av norske lærere
-              </span>
-            </div>
-          </div>
+          {['Gratis', 'Ingen konto', '13 oppgavetyper', '3 300+ spørsmål'].map(t => (
+            <span key={t} style={{
+              fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: 'var(--text-mid)',
+              border: '1px solid rgba(255,255,255,0.08)', borderRadius: '100px', padding: '6px 14px',
+            }}>{t}</span>
+          ))}
         </div>
       </div>
 

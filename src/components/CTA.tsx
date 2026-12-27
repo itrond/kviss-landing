@@ -1,6 +1,8 @@
+import StoreButtons from './StoreButtons'
+
 export default function CTA() {
   return (
-    <section style={{
+    <section id="last-ned" style={{
       padding: 'clamp(60px, 8vw, 100px) clamp(20px, 5vw, 60px)',
     }}>
       <div style={{
@@ -67,7 +69,7 @@ export default function CTA() {
             }}>
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--mint)', display: 'inline-block', boxShadow: '0 0 8px var(--mint)' }} />
               <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, color: 'var(--mint)', letterSpacing: '0.5px' }}>
-                Spill nå — ingen registrering nødvendig
+                Gratis — ingen konto nødvendig
               </span>
             </div>
           </div>
@@ -81,7 +83,7 @@ export default function CTA() {
             lineHeight: 1.0,
             marginBottom: '20px',
           }}>
-            Klar for kamp?
+            Klar for dagens sju?
           </h2>
           <p className="reveal reveal-d2" style={{
             fontFamily: 'var(--font-body)',
@@ -91,64 +93,11 @@ export default function CTA() {
             margin: '0 auto 40px',
             lineHeight: 1.65,
           }}>
-            Hopp rett inn — ingen konto, ingen ventetid. Bare quiz.
+            Last ned Kviss og spill med en gang. Dagens kviss og temaene er gratis. Kviss-pub har én gratis runde om dagen – ubegrenset for 19 kr i måneden.
           </p>
 
-          <div className="reveal reveal-d3" style={{
-            display: 'flex',
-            gap: '14px',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-          }}>
-            <a href="#" style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '15px',
-              fontWeight: 700,
-              color: 'var(--bg)',
-              background: 'var(--yellow)',
-              padding: '16px 40px',
-              borderRadius: '12px',
-              textDecoration: 'none',
-              letterSpacing: '0.2px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              transition: 'transform 0.15s, box-shadow 0.15s',
-            }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-2px) scale(1.01)'
-                e.currentTarget.style.boxShadow = '0 16px 40px rgba(245,224,49,0.4)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'translateY(0) scale(1)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              🎮 Start quiz nå
-            </a>
-            <a href="#kategorier" style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '15px',
-              fontWeight: 700,
-              color: 'var(--text-mid)',
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.12)',
-              padding: '16px 32px',
-              borderRadius: '12px',
-              textDecoration: 'none',
-              transition: 'color 0.2s, border-color 0.2s',
-            }}
-              onMouseEnter={e => {
-                e.currentTarget.style.color = 'var(--text)'
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.22)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.color = 'var(--text-mid)'
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'
-              }}
-            >
-              Utforsk kategorier
-            </a>
+          <div className="reveal reveal-d3">
+            <StoreButtons center />
           </div>
         </div>
       </div>

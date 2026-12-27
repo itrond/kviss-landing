@@ -29,13 +29,13 @@ export default function Footer() {
             fontSize: '13px',
             color: 'var(--text-dim)',
           }}>
-            — norsk trivia for alle
+            — dagens kviss på norsk
           </span>
         </div>
 
         <nav style={{ display: 'flex', gap: '28px', flexWrap: 'wrap' }}>
           {[
-            { label: 'Kategorier', href: '/#kategorier' },
+            { label: 'Temaer', href: '/#temaer' },
             { label: 'Kontakt', href: 'mailto:trond@itrond.net' },
             { label: 'Personvern', href: '/privacy' },
           ].map(({ label, href }) => (

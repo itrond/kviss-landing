@@ -1,22 +1,22 @@
 const STEPS = [
   {
     num: '01',
-    title: 'Velg kategori',
-    desc: 'Bla gjennom dusinvis av kategorier og finn det som passer deg — eller ta en tilfeldig runde.',
-    icon: '🎯',
+    title: 'Dagens sju',
+    desc: 'Hver morgen kl. 06 kommer sju nye spørsmål, like for alle. Sju ulike typer — fra flervalg til tidslinje og emoji-gåte — sortert fra lett til vanskelig.',
+    icon: '☀️',
     color: 'var(--yellow)',
   },
   {
     num: '02',
-    title: 'Svar på spørsmål',
-    desc: 'Tenk raskt, velg riktig. Hvert spørsmål har fire svaralternativer og tidsbegrensning.',
-    icon: '⚡',
+    title: 'Poeng for nesten',
+    desc: 'Hvert spørsmål gir opptil 100 poeng, og nesten riktig gir også poeng. Etterpå ser du plassen din på topplista og hvor mange du slo.',
+    icon: '🎯',
     color: 'var(--coral)',
   },
   {
     num: '03',
-    title: 'Sammenlign resultater',
-    desc: 'Se hvem som er kvisskongen blant vennene dine. Del poengsummen og utfordre andre.',
+    title: 'Utfordre gjengen',
+    desc: 'Del resultatet med ett trykk, start en gjeng med venner, familie eller jobben, og se hvem som vinner dagen og uka. Hold streaken med varsel om morgenen.',
     icon: '🏆',
     color: 'var(--mint)',
   },
@@ -53,7 +53,7 @@ export default function HowItWorks() {
             color: 'var(--text)',
             marginBottom: '16px',
           }}>
-            Fra null til quiz<br />på tre sekunder.
+            Et par minutter<br />hver dag.
           </h2>
         </div>
 
