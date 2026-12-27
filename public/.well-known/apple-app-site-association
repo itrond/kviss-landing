@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["D972J24MHZ.no.agitera.kviss"],
+        "appIDs": ["VAPLT88Z9F.no.agitera.kviss", "D972J24MHZ.no.agitera.kviss"],
         "components": [{ "/": "/u/*", "comment": "Invitasjoner til gjenger" }]
       }
     ]
