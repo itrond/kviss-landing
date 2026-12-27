@@ -94,7 +94,7 @@ export default function Privacy() {
       <main style={s.page}>
         <p style={s.eyebrow}>Personvern</p>
         <h1 style={s.h1}>Personvernerklæring</h1>
-        <p style={s.updated}>Sist oppdatert: 30. mai 2026</p>
+        <p style={s.updated}>Sist oppdatert: 27. desember 2026 (Kviss 1.0)</p>
 
         <hr style={s.divider} />
 
@@ -116,52 +116,88 @@ export default function Privacy() {
 
         <Section title="Hvilke opplysninger samler vi inn?">
           <p style={s.p}>
-            Kviss samler inn et minimum av opplysninger for at appen skal fungere:
+            Kviss samler bare inn det som trengs for at spillet skal virke. Vi ber
+            aldri om navn, e-postadresse, telefonnummer, kontakter eller posisjon.
           </p>
           <p style={s.p}>
-            <strong style={{ color: 'var(--text)' }}>Brukerprofil.</strong>{' '}
-            Når du starter appen, opprettes det en anonym brukerkonto. Du velger
-            selv et kallenavn som lagres i denne kontoen. Vi samler ikke inn navn,
-            e-postadresse eller telefonnummer.
+            <strong style={{ color: 'var(--text)' }}>Anonym konto.</strong>{' '}
+            Første gang du åpner appen, får du en anonym konto (en tilfeldig ID).
+            Den knytter resultatene dine til telefonen uten at vi vet hvem du er.
           </p>
           <p style={s.p}>
-            <strong style={{ color: 'var(--text)' }}>Poengsummer og streak.</strong>{' '}
-            Resultatene dine lagres i vår database slik at du kan følge med på
-            fremgangen din. Daglige scores lagres også lokalt på enheten.
+            <strong style={{ color: 'var(--text)' }}>Kallenavn (valgfritt).</strong>{' '}
+            Vil du stå på topplista eller i en gjeng, velger du et kallenavn. Det
+            vises for andre spillere. Velger du ikke navn, står du skjult på lista.
           </p>
           <p style={s.p}>
-            <strong style={{ color: 'var(--text)' }}>Posisjon.</strong>{' '}
-            Kviss ber aldri om tilgang til enhetens posisjon og samler ikke inn GPS-data.
+            <strong style={{ color: 'var(--text)' }}>Resultater og svar.</strong>{' '}
+            Poengene dine, streaken og svarene du gir på hvert spørsmål lagres. Svarene
+            brukes også, uten navn, til å finne ut hvor vanskelig hvert spørsmål er.
+          </p>
+          <p style={s.p}>
+            <strong style={{ color: 'var(--text)' }}>Gjenger og deling.</strong>{' '}
+            Lager du eller blir med i en gjeng, lagres medlemskapet og navnet du har
+            der. Deler du resultatet, lagres en delekode, slik at vi kan vise hvem som
+            utfordret deg og telle hvor mange som åpnet lenken og ble med.
+          </p>
+          <p style={s.p}>
+            <strong style={{ color: 'var(--text)' }}>Pushvarsler (valgfritt).</strong>{' '}
+            Slår du på varsler, lagres en varslingsnøkkel for telefonen og klokkeslettene
+            du har valgt. Den brukes bare til å si fra om dagens kviss, minne deg på å
+            spille og fortelle når noen du har utfordret har spilt. Du kan slå varslene
+            av i profilen eller i telefonens innstillinger.
+          </p>
+          <p style={s.p}>
+            <strong style={{ color: 'var(--text)' }}>Teknisk informasjon.</strong>{' '}
+            Vi lagrer plattform (iOS eller Android) og appversjon, slik at vi kan be deg
+            oppdatere når en gammel versjon ikke virker lenger, og noen få hendelser
+            (som første oppstart og første spill) for å se om spillet er lett å komme i
+            gang med.
           </p>
         </Section>
 
-        <Section title="Deling av opplysninger">
+        <Section title="Hvem behandler opplysningene for oss?">
           <p style={s.p}>
-            Vi selger ikke og deler ikke personopplysningene dine med tredjeparter,
-            med unntak av Supabase som brukes til database og autentisering
-            (EU-infrastruktur).
+            Vi selger aldri opplysninger. Disse tjenestene behandler dem på våre vegne:
           </p>
           <p style={s.p}>
-            Alle nettverkskall skjer over kryptert forbindelse (HTTPS).
+            <strong style={{ color: 'var(--text)' }}>Supabase</strong> – database og den anonyme innloggingen
+            (servere i EU).
           </p>
+          <p style={s.p}>
+            <strong style={{ color: 'var(--text)' }}>Google Firebase Cloud Messaging</strong> – leverer pushvarsler
+            til telefonen, bare hvis du har slått dem på.
+          </p>
+          <p style={s.p}>
+            <strong style={{ color: 'var(--text)' }}>Apple App Store, Google Play og RevenueCat</strong> – håndterer
+            eventuelle kjøp i appen. Vi får aldri kortopplysningene dine.
+          </p>
+          <p style={s.p}>Alle nettverkskall skjer over kryptert forbindelse (HTTPS).</p>
         </Section>
 
         <Section title="Annonsering og sporing">
           <p style={s.p}>
-            Kviss inneholder ingen reklame og bruker ikke analyse- eller
-            reklamenettverksverktøy som følger deg på tvers av apper eller nettsteder.
+            Kviss har ingen reklame og bruker ikke verktøy som følger deg på tvers av
+            apper eller nettsteder.
           </p>
         </Section>
 
-        <Section title="Lagring og sletting">
-          <p style={s.p}>
-            Opplysningene lagres så lenge du har en aktiv konto. Avinstallerer du
-            appen, slettes lokalt lagrede data. Ønsker du å slette kontoen og alle
-            tilknyttede data, send en e-post til{' '}
-            <a href="mailto:trond@itrond.net" style={s.link}>trond@itrond.net</a> så
-            behandler vi forespørselen innen 30 dager.
-          </p>
-        </Section>
+        <div id="sletting">
+          <Section title="Lagring og sletting av kontoen">
+            <p style={s.p}>
+              Opplysningene lagres så lenge du har kontoen, eller til du ber oss
+              slette den.
+            </p>
+            <p style={s.p}>
+              Vil du slette kontoen og alle opplysningene om deg (resultater, svar,
+              kallenavn, gjengmedlemskap og varslingsnøkkel), send en e-post til{' '}
+              <a href="mailto:trond@itrond.net?subject=Slett%20Kviss-kontoen%20min" style={s.link}>trond@itrond.net</a>{' '}
+              med kallenavnet ditt, eller koden til en gjeng du er med i. Vi sletter
+              innen 30 dager og bekrefter på e-post. Avinstallerer du appen, slettes det
+              som er lagret på telefonen.
+            </p>
+          </Section>
+        </div>
 
         <Section title="Dine rettigheter (GDPR)">
           <p style={s.p}>
