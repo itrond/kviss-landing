@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar'
 import StoreButtons from '../components/StoreButtons'
-import { DAILY_MAX, platform, rpc } from '../lib/kviss'
+import { DAILY_MAX, appLinkFor, platform, playUrlFor, rpc } from '../lib/kviss'
 
 /** Det appen deler: kviss.games/u/<gjengkode>?d=<delekode>. */
 interface ShareInfo {
@@ -105,30 +105,37 @@ export default function Challenge({ groupCode }: { groupCode: string }) {
             padding: 'clamp(24px, 4vw, 36px)',
             textAlign: 'left',
           }}>
-            <Step n={1} title="Last ned Kviss">
-              <div style={{ marginTop: '14px' }}>
-                <StoreButtons onStore={() => shareCode && logOnce(shareCode, 'store', platform())} />
-              </div>
-            </Step>
-            <Step n={2} title="Bli med i gjengen">
-              <p style={stepText}>Åpne <b style={{ color: 'var(--text)' }}>Gjenger</b> i appen, trykk <b style={{ color: 'var(--text)' }}>Bli med</b> og skriv inn koden:</p>
-              <button onClick={copy} style={{
-                marginTop: '14px',
-                display: 'flex', alignItems: 'center', gap: '14px',
-                background: 'rgba(245,224,49,0.06)',
-                border: '1px dashed rgba(245,224,49,0.4)',
-                borderRadius: '12px',
-                padding: '12px 18px',
-                cursor: 'pointer',
-                color: 'var(--yellow)',
-              }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 900, letterSpacing: '6px' }}>{code}</span>
-                <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: copied ? 'var(--mint)' : 'var(--text-mid)' }}>
-                  {copied ? 'Kopiert ✓' : 'Kopier'}
-                </span>
-              </button>
-            </Step>
-            <Step n={3} title="Spill dagens kviss" last>
+            {platform() === 'android' ? (
+              <Step n={1} title="Bli med i gjengen">
+                <p style={stepText}>Har du ikke Kviss ennå, kommer du til Google Play. Du er med i gjengen når du åpner appen.</p>
+                <a href={appLinkFor(code, shareCode)} onClick={() => shareCode && logOnce(shareCode, 'store', platform())} style={bigButton}>
+                  Bli med i Kviss →
+                </a>
+              </Step>
+            ) : (
+              <>
+                {platform() === 'ios' && (
+                  <Step n={1} title="Har du Kviss?">
+                    <a href={appLinkFor(code, shareCode)} style={bigButton}>Åpne gjengen i Kviss →</a>
+                  </Step>
+                )}
+                <Step n={platform() === 'ios' ? 2 : 1} title={platform() === 'ios' ? 'Ellers: last ned Kviss' : 'Last ned Kviss'}>
+                  <div style={{ marginTop: '14px' }}>
+                    <StoreButtons playHref={playUrlFor(code, shareCode)} onStore={() => shareCode && logOnce(shareCode, 'store', platform())} />
+                  </div>
+                </Step>
+                <Step n={platform() === 'ios' ? 3 : 2} title="Bli med i gjengen">
+                  <p style={stepText}>Åpne <b style={{ color: 'var(--text)' }}>Gjenger</b> i appen, trykk <b style={{ color: 'var(--text)' }}>Bli med</b> og skriv inn koden:</p>
+                  <button onClick={copy} style={codeButton}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 900, letterSpacing: '6px' }}>{code}</span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: copied ? 'var(--mint)' : 'var(--text-mid)' }}>
+                      {copied ? 'Kopiert ✓' : 'Kopier'}
+                    </span>
+                  </button>
+                </Step>
+              </>
+            )}
+            <Step n={platform() === 'android' ? 2 : platform() === 'ios' ? 4 : 3} title="Spill dagens kviss" last>
               <p style={stepText}>Sju spørsmål, et par minutter. Så ser dere hvem som vant – i dag og hele uka.</p>
             </Step>
           </div>
@@ -263,4 +270,29 @@ const stepText: React.CSSProperties = {
   color: 'var(--text-mid)',
   lineHeight: 1.6,
   marginTop: '6px',
+}
+
+const bigButton: React.CSSProperties = {
+  display: 'inline-block',
+  marginTop: '14px',
+  padding: '15px 26px',
+  borderRadius: '14px',
+  background: 'var(--yellow)',
+  color: 'var(--bg)',
+  fontFamily: 'var(--font-display)',
+  fontWeight: 800,
+  fontSize: '17px',
+  textDecoration: 'none',
+  boxShadow: '0 12px 32px rgba(245,224,49,0.3)',
+}
+
+const codeButton: React.CSSProperties = {
+  marginTop: '14px',
+  display: 'flex', alignItems: 'center', gap: '14px',
+  background: 'rgba(245,224,49,0.06)',
+  border: '1px dashed rgba(245,224,49,0.4)',
+  borderRadius: '12px',
+  padding: '12px 18px',
+  cursor: 'pointer',
+  color: 'var(--yellow)',
 }

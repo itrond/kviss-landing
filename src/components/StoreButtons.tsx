@@ -1,11 +1,11 @@
 import { APP_STORE_URL, PLAY_STORE_URL, platform } from '../lib/kviss'
 
 /** App Store og Google Play. Telefonens egen butikk står først. */
-export default function StoreButtons({ center = false, onStore }: { center?: boolean; onStore?: (store: 'ios' | 'android') => void }) {
+export default function StoreButtons({ center = false, onStore, playHref = PLAY_STORE_URL }: { center?: boolean; onStore?: (store: 'ios' | 'android') => void; playHref?: string }) {
   const p = platform()
   const stores = [
     { id: 'ios' as const, href: APP_STORE_URL, label: 'App Store', icon: '📱', sub: 'Last ned i' },
-    { id: 'android' as const, href: PLAY_STORE_URL, label: 'Google Play', icon: '▶', sub: 'Last ned fra' },
+    { id: 'android' as const, href: playHref, label: 'Google Play', icon: '▶', sub: 'Last ned fra' },
   ].sort((a, b) => (a.id === p ? -1 : b.id === p ? 1 : 0))
 
   return (

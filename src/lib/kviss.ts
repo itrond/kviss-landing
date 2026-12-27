@@ -25,6 +25,22 @@ export async function rpc<T>(name: string, params: Record<string, unknown>): Pro
 
 export type Platform = 'ios' | 'android' | 'other'
 
+/** Play-lenke som tar gjengen med gjennom installasjonen (appen leser referreren). */
+export function playUrlFor(groupCode: string, share: string | null) {
+  const ref = `gjeng=${groupCode}` + (share ? `&d=${share}` : '')
+  return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(ref)}`
+}
+
+/** Åpner appen direkte: kviss://u/<kode>?d=<delekode>. På Android som intent,
+ *  slik at telefonen går til Google Play (med gjengen) hvis appen mangler. */
+export function appLinkFor(groupCode: string, share: string | null) {
+  const path = `u/${groupCode}` + (share ? `?d=${share}` : '')
+  if (platform() === 'android') {
+    return `intent://${path}#Intent;scheme=kviss;package=no.agitera.kviss;S.browser_fallback_url=${encodeURIComponent(playUrlFor(groupCode, share))};end`
+  }
+  return `kviss://${path}`
+}
+
 export function platform(): Platform {
   const ua = navigator.userAgent
   if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'
