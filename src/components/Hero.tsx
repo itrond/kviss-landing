@@ -245,7 +245,7 @@ export default function Hero() {
           animation: 'slide-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.35s both',
           opacity: 0,
         }}>
-          Dagens kviss er sju spørsmål av sju ulike typer, fra lett til vanskelig. Se plassen din på topplista, hold streaken og utfordre gjengen — eller spill temaene og Kviss-pub når du vil.
+          Dagens kviss er sju spørsmål av sju ulike typer, fra lett til vanskelig. Se plassen din på topplista, hold streaken og utfordre gjengen — eller spill temaene når du vil.
         </p>
 
         <div style={{

@@ -93,7 +93,7 @@ export default function CTA() {
             margin: '0 auto 40px',
             lineHeight: 1.65,
           }}>
-            Last ned Kviss og spill med en gang. Dagens kviss og temaene er gratis. Kviss-pub har én gratis runde om dagen – ubegrenset for 19 kr i måneden.
+            Last ned Kviss og spill med en gang. Dagens kviss og alle temaene er gratis.
           </p>
 
           <div className="reveal reveal-d3">

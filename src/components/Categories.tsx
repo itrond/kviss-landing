@@ -48,7 +48,7 @@ export default function Categories() {
             maxWidth: '500px',
             lineHeight: 1.65,
           }}>
-            Åtte temaer med 28 pakker du kan spille når som helst. Beste resultat huskes, og du samler stjerner. Eller ta en runde Kviss-pub: ti tilfeldige spørsmål fra hele banken.
+            Åtte temaer med 28 pakker du kan spille når som helst. Beste resultat huskes, og med alle riktige får du tre stjerner.
           </p>
         </div>
 
