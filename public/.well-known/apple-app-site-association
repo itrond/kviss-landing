@@ -3,7 +3,10 @@
     "details": [
       {
         "appIDs": ["VAPLT88Z9F.no.agitera.kviss", "D972J24MHZ.no.agitera.kviss"],
-        "components": [{ "/": "/u/*", "comment": "Invitasjoner til gjenger" }]
+        "components": [
+          { "/": "/u/*", "comment": "Invitasjoner til gjenger" },
+          { "/": "/a/*", "comment": "Invitasjoner til arenaer" }
+        ]
       }
     ]
   }
